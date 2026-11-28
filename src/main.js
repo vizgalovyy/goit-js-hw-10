@@ -7,13 +7,13 @@ import { PREP_TIME } from './js/menu';
 const form = document.querySelector('.form');
 const journalList = document.querySelector('.order-log');
 
-const makeOrder = ({ delay, shouldResolve }) => {
+const makeOrder = (delay, shouldResolve) => {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       if (shouldResolve) {
-        resolve(value);
+        resolve();
       } else {
-        reject(value);
+        reject();
       }
     }, delay);
   });
@@ -36,7 +36,16 @@ form.addEventListener('submit', event => {
   const shouldResolve = state === 'fulfilled';
   const row = addOrderRow(drink);
   makeOrder(delay, shouldResolve)
-    .then(() => {})
-    .catch(() => {})
-    .finally(() => {});
+    .then(() => {
+      row.className = 'row-ok';
+      row.textContent = `✅ ${drink} · готове · ${delay} ms`;
+    })
+    .catch(() => {
+      row.className = 'row-err';
+      row.textContent = `❌${drink} · скасовано · ${delay} ms`;
+    })
+    .finally(() => {
+      const date = new Date().toLocaleTimeString('uk-UA');
+      row.textContent += ` · ${date}`;
+    });
 });
