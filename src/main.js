@@ -36,13 +36,13 @@ form.addEventListener('submit', event => {
   const shouldResolve = state === 'fulfilled';
   const row = addOrderRow(drink);
   makeOrder(delay, shouldResolve)
-    .then(() => {
+    .then(resolvedDelay => {
       row.className = 'row-ok';
-      row.textContent = `✅ ${drink} · готове · ${delay} ms`;
+      row.textContent = `✅ ${drink} · готове · ${resolvedDelay} ms`;
     })
-    .catch(() => {
+    .catch(rejectedDelay => {
       row.className = 'row-err';
-      row.textContent = `❌${drink} · скасовано · ${delay} ms`;
+      row.textContent = `❌${drink} · скасовано · ${rejectedDelay} ms`;
     })
     .finally(() => {
       const date = new Date().toLocaleTimeString('uk-UA');
