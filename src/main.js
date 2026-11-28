@@ -2,4 +2,21 @@
 // Додаткові модулі створюй поруч у src/ і імпортуй їх сюди:
 //   import { something } from './something.js';
 
-console.log('Шаблон готовий. Можна писати код 🚀');
+import { PREP_TIME } from './js/menu';
+
+const form = document.querySelector('.form');
+const journalList = document.querySelector('.order-log');
+
+console.log(form, journalList);
+
+const makeOrder = ({ value, delay, shouldResolve = true }) => {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (shouldResolve) {
+        resolve(value);
+      } else {
+        reject(value);
+      }
+    }, delay);
+  });
+};
