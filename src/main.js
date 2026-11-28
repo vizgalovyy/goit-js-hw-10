@@ -20,3 +20,11 @@ const makeOrder = ({ value, delay, shouldResolve = true }) => {
     }, delay);
   });
 };
+
+const addOrderRow = nameOfDrink => {
+  const newItem = document.createElement('li');
+  newItem.classList.add('row - pending');
+  newItem.textContent = `у роботі…`;
+  journalList.append(newItem);
+  return newItem;
+};
