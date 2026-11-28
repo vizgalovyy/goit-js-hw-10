@@ -7,9 +7,7 @@ import { PREP_TIME } from './js/menu';
 const form = document.querySelector('.form');
 const journalList = document.querySelector('.order-log');
 
-console.log(form, journalList);
-
-const makeOrder = ({ value, delay, shouldResolve = true }) => {
+const makeOrder = ({ delay, shouldResolve }) => {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       if (shouldResolve) {
@@ -23,8 +21,22 @@ const makeOrder = ({ value, delay, shouldResolve = true }) => {
 
 const addOrderRow = nameOfDrink => {
   const newItem = document.createElement('li');
-  newItem.classList.add('row - pending');
-  newItem.textContent = `у роботі…`;
+  newItem.classList.add('row-pending');
+  newItem.textContent = `${nameOfDrink} у роботі…`;
   journalList.append(newItem);
   return newItem;
 };
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const formData = new FormData(event.target);
+  const drink = formData.get('drink');
+  const state = formData.get('state');
+  const delay = PREP_TIME[`${drink}`];
+  const shouldResolve = state === 'fulfilled';
+  const row = addOrderRow(drink);
+  makeOrder(delay, shouldResolve)
+    .then(() => {})
+    .catch(() => {})
+    .finally(() => {});
+});
